@@ -2,26 +2,34 @@
 
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "ulldpd">
-<!ENTITY author    "davidcoulson">
-<!ENTITY version   "2026.10.22">
+<!ENTITY author    "luuvasara (fork of desertwitch, davidcoulson)">
+<!ENTITY version   "2026.12.07a">
 <!ENTITY launch    "Settings/ULLDPDsettings">
-<!ENTITY gitURL    "https://raw.githubusercontent.com/davidcoulson/LLDP-unRAID/main">
+<!ENTITY gitURL    "https://raw.githubusercontent.com/luuvasara/unraid-lldp/main">
 <!ENTITY pluginURL "&gitURL;/plugin/&name;.plg">
 <!ENTITY pkgURL    "&gitURL;/packages">
 <!ENTITY plgPATH   "/boot/config/plugins/&name;">
-<!ENTITY plgNAME   "ulldpd-2026.10.22-x86_64-1">
-<!ENTITY plgMD5    "af10f29d2cd147ac2e1e7611675be625">
-<!ENTITY plgSHA256 "f4e41390e20d91a13056cff3b39eb5f6da39c24f25ad611e90b97215199c18ba">
-<!ENTITY lldpdNAME "lldpd-1.0.22-x86_64-1">
-<!ENTITY lldpdMD5  "09d7c96070494afdeb31e5d0629200c4">
-<!ENTITY lldpdSHA256 "d31e863c54b527f09ca10595b1edb24d4af907ce29a7eb1b03c490a2fc01896c">
+<!ENTITY plgNAME "ulldpd-2026.12.07a-x86_64-1">
+<!ENTITY plgMD5 "cab6914e741784369f5cd29e0a0ffc0e">
+<!ENTITY plgSHA256 "489285f627b49cc3e5c638f5e06884f346f7e04183c9b9122ba6f997289f555f">
+<!ENTITY lldpdNAME "lldpd-1.0.23-x86_64-1">
+<!ENTITY lldpdMD5 "c1a71f09147ee15be25aadd21120551c">
+<!ENTITY lldpdSHA256 "547aa30a222823bb0caf4d6be5e2cc3f6ef15528591261f84cb1e00cca4a065e">
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/&name;">
 ]>
 
-<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" support="https://github.com/davidcoulson/LLDP-unRAID/issues" min="6.12.0">
+<!-- LLDP for Unraid: a fork of desertwitch/LLDP-unRAID, by way of davidcoulson/LLDP-unRAID.
+     Bump &version; on EVERY change. build/build-plugin.sh writes plgNAME and the checksums; build/build-lldpd.sh makes
+     the lldpd package. <CHANGES> is the one place to write the changes (About tab, install message, CHANGELOG.md). -->
+<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" support="https://github.com/luuvasara/unraid-lldp/issues" min="6.12.0">
 
 <CHANGES>
-## LLDP for UNRAID
+###2026.12.07a
+- This version continues LLDP for UNRAID by desertwitch and its fork by davidcoulson. The plugin name and settings folder stay the same, so an installed copy updates in place and keeps its settings.
+- Security: lldpd updated from 1.0.22 to 1.0.23. It fixes out-of-bounds reads in liblldpctl, which lldpcli and so the settings page use, for a chassis or port ID of the address type and for an LLDP-MED location sent by a neighbour, and in the privileged process when interface descriptions are updated.
+- lldpd keeps running with privilege separation (user _lldpd, chroot /run/lldpd), as in the davidcoulson fork.
+- New About tab with the version and the latest changes. An install or update shows what changed in a box.
+- Updates and support now come from github.com/luuvasara/unraid-lldp.
 ###2026.10.22
 - fix: the service stop waits for the neighbor watcher to finish before its final history write, so the restart grace is not lost
 - fix: a missing LLDP-MED "available" field no longer raises a PHP warning
@@ -46,7 +54,7 @@
 - change: removed the introductory LLDP description text from the settings page
 
 ###2026.10.18
-#### Settings page and dashboard rework
+- Settings page and dashboard rework
 - new: neighbors are shown as tables (interface, protocol, system name, chassis ID, port ID, port description, VLANs, management IPs, age) directly on the settings page and refresh automatically; the "Show Neighbors" popup is gone
 - new: local chassis information shown as a compact table
 - new: status line with running/stopped, pid, neighbor count and lldpd version
@@ -56,7 +64,7 @@
 - change: help texts explain that Apply restarts the running service and what CDP/FDP/SONMP/EDP do
 - security: all new settings are whitelisted and validated in both rc.lldpd and PHP (invalid values are ignored); the new endpoints are CSRF-protected, size-limited and escape all output
 ###2026.10.17
-#### Fork release (davidcoulson/LLDP-unRAID), continuing the unmaintained project by desertwitch
+- Fork release (davidcoulson/LLDP-unRAID), continuing the unmaintained project by desertwitch
 - security: updated from lldpd-1.0.20 to lldpd-1.0.22 (fixes CVE-2026-46433, out-of-bounds read in VLAN handling)
 - security: lldpd now runs with privilege separation (user/group _lldpd, chroot /run/lldpd)
 - security: configuration is parsed as data (whitelisted keys/values) and no longer executed as shell code
@@ -67,8 +75,7 @@
 - fix: protocol settings are no longer dropped when applying with the service running
 - change: update and download URLs now point to the davidcoulson fork
 ###2026.10.16
-#### (upstream) Plugin Advisory: End of Support on 30.11.2026
-The original author announced the end of support for the original repository; forks were explicitly welcome. This is such a fork.
+- (desertwitch) Plugin Advisory: End of Support on 30.11.2026. Forks were explicitly welcome.
 ###2026.10.06
 - announce maintenance mode (no functional changes)
 ###2026.02.11
@@ -97,6 +104,22 @@ The original author announced the end of support for the original repository; fo
 - release note: welcome to the first version of the LLDP package.
 - release note: please report any problems in the respective support topic.
 </CHANGES>
+
+<!--
+note what this run is (fresh install, update, boot) for the message at the end
+-->
+<FILE Run="/bin/bash">
+<INLINE>
+mkdir -p &plgPATH; /var/run/&name;
+OLD=$(sed -n 's/^&lt;!ENTITY version *"\([^"]*\)".*/\1/p' /boot/config/plugins/&name;.plg 2&gt;/dev/null)
+if [ -e /var/log/plugins/&name;.plg ] || [ -e /var/log/plugins/&name; ]; then echo "update $OLD"
+elif [ -n "$OLD" ]; then echo boot
+else echo fresh
+fi &gt;/var/run/&name;/install-from
+exit 0
+</INLINE>
+</FILE>
+
 
 <!--
 download and verify all packages FIRST (nothing is stopped or changed if this fails)
@@ -159,12 +182,11 @@ if ! /etc/rc.d/rc.lldpd autostart; then
     echo "WARNING: the LLDP service could not be started, see the syslog."
 fi
 
-echo ""
-echo "-------------------------------------------------------------"
-echo " LLDP for UNRAID has been installed."
-echo " Version: &version; / Plugin Maintainer: &author;"
-echo "-------------------------------------------------------------"
-echo ""
+MODE=; OLD=
+read -r MODE OLD &lt;/var/run/&name;/install-from 2&gt;/dev/null
+rm -f /var/run/&name;/install-from
+FIRST_RUN="Settings, Network Services, LLDP: set Start LLDP Service to Yes and press Apply." \
+  &emhttp;/kit/install-notes.sh "&version;" "$MODE" "$OLD"
 exit 0
 </INLINE>
 </FILE>
@@ -189,13 +211,7 @@ rm -rf &emhttp;
 rm -rf /run/lldpd /run/lldpd.pid /run/lldpd.socket
 rm -f /run/ulldpd-watch.pid /run/ulldpd-state.json /run/ulldpd-state.lock
 
-echo ""
-echo "-----------------------------------------------------------"
-echo " LLDP for UNRAID has been removed."
-echo " Version: &version; / Plugin Maintainer: &author;"
-echo " Your settings were kept in &plgPATH;/&name;.cfg"
-echo "-----------------------------------------------------------"
-echo ""
+echo "LLDP for Unraid &version; removed. Your settings were kept in &plgPATH;/&name;.cfg"
 </INLINE>
 </FILE>
 

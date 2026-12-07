@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>LLDP for Unraid runs lldpd, so the server and its switches see each other. A fork of LLDP for UNRAID by desertwitch, by way of the fork by davidcoulson. Support and questions: the GitHub issues of this repository.</Profile>
+  <Icon>https://raw.githubusercontent.com/luuvasara/unraid-lldp/main/icon.png</Icon>
+  <WebPage>https://github.com/luuvasara/unraid-lldp</WebPage>
+</CommunityApplications>

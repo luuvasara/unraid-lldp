@@ -7,6 +7,6 @@ ulldpd: supplant proprietary Link-Layer protocols such as EDP or CDP. The goal
 ulldpd: of LLDP is to provide an inter-vendor compatible mechanism to deliver
 ulldpd: Link-Layer notifications to adjacent network devices.
 ulldpd:
-ulldpd: originally by desertwitch, maintained by davidcoulson (fork)
+ulldpd: by desertwitch, forks by davidcoulson and luuvasara (unraid-lldp)
 ulldpd: intended for use on UNRAID installations WITHOUT ANY WARRANTIES
 ulldpd:

@@ -4,6 +4,7 @@
 #
 # Usage:  build/build-lldpd.sh [OUTDIR]
 #   Env:  WORKDIR   scratch directory (default: mktemp, never inside the repo)
+#         JOBS      parallel make jobs (default: 2)
 #         DOCKER=1  re-run this script inside a Slackware 15.0 container
 #                   (recommended: links against the Slackware glibc that
 #                   Unraid is based on)
@@ -17,8 +18,8 @@
 #
 set -euo pipefail
 
-LLDPD_VERSION="1.0.22"
-LLDPD_SHA256="552baa55118bccbcd1e61c51db438930a36ce04e0abd84c4c0b7b20633ca2b5a"
+LLDPD_VERSION="1.0.23"
+LLDPD_SHA256="e30284aa015d518345b67e7d1eae3aa22de7bad10550e760010a104fd77675aa"
 LLDPD_URL="https://github.com/lldpd/lldpd/releases/download/${LLDPD_VERSION}/lldpd-${LLDPD_VERSION}.tar.gz"
 BUILD="${BUILD:-1}"
 ARCH="x86_64"
@@ -27,7 +28,7 @@ OUTDIR="$(realpath -m "${1:-$HERE/../packages}")"
 
 if [ "${DOCKER:-0}" = "1" ] && [ ! -f /.dockerenv ]; then
     mkdir -p "$OUTDIR"
-    exec docker run --rm -v "$HERE:/build:ro" -v "$OUTDIR:/out" -e BUILD="$BUILD" \
+    exec docker run --rm --memory=4g -e JOBS="${JOBS:-2}" -v "$HERE:/build:ro" -v "$OUTDIR:/out" -e BUILD="$BUILD" \
         vbatts/slackware:15.0 bash -c \
         'slackpkg -batch=on -default_answer=y update >/dev/null 2>&1; slackpkg -batch=on -default_answer=y install gcc gcc-g++ make binutils glibc kernel-headers libmpc autoconf automake libtool m4 pkg-config flex bison guile gc libunistring libffi gmp elfutils xz tar >/dev/null 2>&1; /build/build-lldpd.sh /out'
 fi
@@ -73,7 +74,7 @@ export CFLAGS="${CFLAGS:--O2} -include $WORKDIR/glibc-compat.h"
     --with-embedded-libevent \
     --without-xml --without-readline --without-seccomp --without-snmp \
     --disable-static --with-systemdsystemunitdir=no
-make -j"$(nproc)"
+make -j"${JOBS:-2}"
 make install DESTDIR="$WORKDIR/pkg"
 
 cd "$WORKDIR/pkg"
@@ -101,7 +102,7 @@ lldpd: supplant proprietary Link-Layer protocols such as EDP or CDP.
 lldpd:
 lldpd: Built with privilege separation (user _lldpd, chroot /run/lldpd),
 lldpd: embedded libevent, without libxml2/readline. Version ${LLDPD_VERSION}.
-lldpd: Packaged for the ulldpd Unraid plugin (davidcoulson fork)
+lldpd: Packaged for the ulldpd Unraid plugin (luuvasara/unraid-lldp)
 lldpd: WITHOUT ANY WARRANTIES.
 lldpd:
 DESC

@@ -1,59 +1,48 @@
 # LLDP for Unraid
 
-LLDP lets your server and your switches tell each other who they are. This plugin runs
-[lldpd](https://github.com/lldpd/lldpd) on Unraid, so you can see which switch and port each
-network interface is plugged into, and your switch can see your server.
+Runs [lldpd](https://github.com/lldpd/lldpd) on Unraid, so the server and its switches see each other: which switch
+and port each network interface is plugged into, and the server on the switch.
 
-I forked this from [desertwitch's plugin](https://github.com/desertwitch/LLDP-unRAID) when it went
-unmaintained, and I'm keeping it going. All the original credit stays with desertwitch and the
-authors named in the source files.
+This is a fork. It continues [LLDP for UNRAID by desertwitch](https://github.com/desertwitch/LLDP-unRAID), which is no
+longer maintained, and the fork by [davidcoulson](https://github.com/davidcoulson/LLDP-unRAID), whose work is most of
+what is here. The plugin name and settings folder are the same, so an installed copy of either updates in place and
+keeps its settings.
+
+## What this fork changes
+
+- lldpd 1.0.23, which fixes out-of-bounds reads in liblldpctl (used by lldpcli and the settings page) and in the
+  privileged process. lldpd keeps running with privilege separation (user `_lldpd`, chroot `/run/lldpd`).
+- An About tab with the version and the latest changes; an install or update shows what changed.
+- Updates and support from this repository.
 
 ## Install
 
-In Unraid go to **Plugins > Install Plugin** and paste:
+Plugins, Install Plugin, and paste:
 
 ```
-https://raw.githubusercontent.com/davidcoulson/LLDP-unRAID/main/plugin/ulldpd.plg
+https://raw.githubusercontent.com/luuvasara/unraid-lldp/main/plugin/ulldpd.plg
 ```
 
-If you're coming from the original plugin, your settings carry over. It also shows up in Community
-Applications as "LLDP for UNRAID". Needs Unraid 6.12 or newer.
+Then Settings, Network Services, LLDP: set Start LLDP Service to Yes and press Apply. Needs Unraid 6.12 or newer.
 
-Then open **Settings > Network Services > LLDP**, set *Start LLDP Service* to Yes and hit Apply.
+![LLDP settings](docs/screenshots/settings.png)
 
 ## What you get
 
-- **Who's on the other end.** A live table of your neighbours (switch name, port, VLANs and so on),
-  on the settings page and as a Dashboard tile.
-- **Control per port.** Turn LLDP on, off, listen-only or send-only for each NIC, and set what port
-  ID and description your switch sees.
-- **Useful warnings.** If your switch's jumbo frame size or link speed doesn't match what the server
-  has, the table points it out. Bond and LACP state is shown too.
-- **Know when a cable moves.** Optional Unraid notifications when a neighbour appears, disappears
-  or changes, and a short history of recent changes.
-- **Choose what you advertise.** Pick the interfaces, hide management addresses you don't want
-  shown (a Tailscale address, say), override the system name and description, and change the
-  transmit timing.
-- **An escape hatch.** A box for custom lldpd config if you need something the UI doesn't cover.
-- **Older gear.** CDP, FDP, SONMP and EDP are still there for Cisco, Foundry, Nortel and Extreme
-  switches that don't speak LLDP.
+- A table of neighbours (switch name, port, VLANs) on the settings page and as a Dashboard tile.
+- LLDP on, off, listen-only or send-only for each port, and the port ID and description the switch sees.
+- Mismatches in frame size or link speed between switch and server are pointed out; bond and LACP state is shown.
+- Optional Unraid notifications when a neighbour appears, disappears or changes, and a short history.
+- CDP, FDP, SONMP and EDP for switches that do not speak LLDP.
 
-Under the hood it's lldpd 1.0.22 running with privilege separation rather than as root, and the
-settings page treats everything a neighbour sends as untrusted.
+Every setting, the notifications, what lldpd cannot do and how it is built: [docs/DETAILS.md](docs/DETAILS.md).
+The version history is in [CHANGELOG.md](CHANGELOG.md).
 
-## More detail
+## Support
 
-Every setting, how the change notifications behave, what lldpd can't do, how it's built and the
-security notes are in [docs/DETAILS.md](docs/DETAILS.md). The full version history is in the
-changelog inside [plugin/ulldpd.plg](plugin/ulldpd.plg).
-
-## Help and feedback
-
-Bugs and ideas go in [GitHub issues](https://github.com/davidcoulson/LLDP-unRAID/issues). It's
-tested on Unraid 7.4 with Dell SONiC switches, so reports from other setups are especially useful.
-See [CONTRIBUTING](CONTRIBUTING) if you want to send a pull request.
+Questions, bugs and ideas: [GitHub issues](https://github.com/luuvasara/unraid-lldp/issues).
 
 ## Licence
 
-Same as the original: ISC, GPL2 and/or GPL3 where applicable. lldpd's source is at
-https://github.com/lldpd/lldpd.
+GPL-2.0, see [LICENSE](LICENSE), as the original. lldpd is by Vincent Bernat and contributors, ISC licence; its source
+is at https://github.com/lldpd/lldpd.

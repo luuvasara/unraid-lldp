@@ -79,7 +79,7 @@ ID and port ID, so ports with several neighbours work.
   never through a shell.
 - The "Recent neighbor changes" table shows the last events and has a Clear button.
 
-## What lldpd 1.0.22 can't do
+## What lldpd 1.0.23 can't do
 
 - No per-port management address and no management VLAN setting. The management address pattern is
   global.
@@ -106,10 +106,12 @@ ID and port ID, so ports with several neighbours work.
 - `build/build-lldpd.sh [outdir]` builds the lldpd Slackware package. With `DOCKER=1` it runs
   inside a Slackware 15.0 container, which is what produced the shipped package. lldpd is built
   with privilege separation, its own libevent, and without libxml2 or readline, so it needs
-  nothing beyond libc.
-- `build/build-plugin.sh <version>` packs `source/` into `archive/ulldpd-<version>-x86_64-1.txz`
-  and writes the checksums.
-- After building, update the version, package name, MD5 and SHA256 in `plugin/ulldpd.plg`.
-  Unraid skips a package whose version looks older than the installed one, so versions must keep
-  sorting upwards (the plugin uses dates like `2026.10.22`).
+  nothing beyond libc. `JOBS` sets the number of parallel make jobs (default 2).
+- `build/build-plugin.sh` packs `source/` into `archive/ulldpd-<version>-x86_64-1.txz`, adds the
+  About tab and the release notes, and writes the package name, MD5 and SHA256 of both packages
+  into `plugin/ulldpd.plg`. The version is the `.plg`'s `version` entity.
+- Versions are a date plus a letter (`2026.12.07a`). Unraid skips a package whose version looks
+  older than the installed one, so versions must keep sorting upwards.
+- `<CHANGES>` in the `.plg` is the one place to write the changes: the build turns it into
+  `CHANGELOG.md`, the About tab and the box in the install message.
 - Before committing, run `php -l`, `bash -n`, `shellcheck` and `xmllint` on what you changed.
