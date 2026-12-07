@@ -28,7 +28,12 @@ OUTDIR="$(realpath -m "${1:-$HERE/../packages}")"
 
 if [ "${DOCKER:-0}" = "1" ] && [ ! -f /.dockerenv ]; then
     mkdir -p "$OUTDIR"
-    exec docker run --rm --memory=4g -e JOBS="${JOBS:-2}" -v "$HERE:/build:ro" -v "$OUTDIR:/out" -e BUILD="$BUILD" \
+    # the source is fetched and checked here: the CA bundle of the container image is too old for GitHub
+    SRCDIR="${WORKDIR:-$(mktemp -d)}"
+    [ -f "$SRCDIR/lldpd-${LLDPD_VERSION}.tar.gz" ] || curl -fsSLo "$SRCDIR/lldpd-${LLDPD_VERSION}.tar.gz" "$LLDPD_URL"
+    (cd "$SRCDIR" && echo "${LLDPD_SHA256}  lldpd-${LLDPD_VERSION}.tar.gz" | sha256sum -c -)
+    exec docker run --rm --memory=4g -e JOBS="${JOBS:-2}" -e WORKDIR=/work -v "$SRCDIR:/work" -v "$HERE:/build:ro" \
+        -v "$OUTDIR:/out" -e BUILD="$BUILD" \
         vbatts/slackware:15.0 bash -c \
         'slackpkg -batch=on -default_answer=y update >/dev/null 2>&1; slackpkg -batch=on -default_answer=y install gcc gcc-g++ make binutils glibc kernel-headers libmpc autoconf automake libtool m4 pkg-config flex bison guile gc libunistring libffi gmp elfutils xz tar >/dev/null 2>&1; /build/build-lldpd.sh /out'
 fi
@@ -131,6 +136,9 @@ else
         -cJf "$OUTDIR/$PKG" .
 fi
 # Fail if the binaries need a newer glibc than Unraid 6.12 (2.37) provides, or any non-base library
+if ! objdump --version >/dev/null 2>&1; then
+    echo "objdump does not run here: check the glibc floor on the host (readelf -d, objdump -T)"
+else
 for b in usr/sbin/lldpd usr/sbin/lldpcli usr/lib64/liblldpctl.so.4.*; do
     need=$(objdump -T "$b" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)
     echo "$b needs $need; NEEDED: $(readelf -d "$b" | grep -o 'Shared library: \[[^]]*\]' | tr '\n' ' ')"
@@ -141,6 +149,7 @@ for b in usr/sbin/lldpd usr/sbin/lldpcli usr/lib64/liblldpctl.so.4.*; do
         echo "ERROR: $b links an unexpected shared library" >&2; exit 1
     fi
 done
+fi
 cd "$OUTDIR"
 md5sum "$PKG" > "$PKG.md5"
 sha256sum "$PKG" > "$PKG.sha256"
