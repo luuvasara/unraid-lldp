@@ -36,7 +36,8 @@ Then Settings, Network Services, LLDP: set Start LLDP Service to Yes and press A
 - CDP, FDP, SONMP and EDP for switches that do not speak LLDP.
 
 Every setting, the notifications, what lldpd cannot do and how it is built: [docs/DETAILS.md](docs/DETAILS.md).
-The version history is in [CHANGELOG.md](CHANGELOG.md).
+This fork's changes are in [CHANGELOG.md](CHANGELOG.md); earlier ones in the `<CHANGES>` block of
+[plugin/ulldpd.plg](plugin/ulldpd.plg).
 
 ## Support
 
