@@ -10,8 +10,9 @@ keeps its settings.
 
 ## What this fork changes
 
-- lldpd 1.0.23, which fixes out-of-bounds reads in liblldpctl (used by lldpcli and the settings page) and in the
-  privileged process. lldpd keeps running with privilege separation (user `_lldpd`, chroot `/run/lldpd`).
+- lldpd 1.0.23, which fixes an out-of-bounds read in liblldpctl for a chassis or port ID of the address type (lldpcli
+  and so the settings page are affected) and one when interface descriptions are updated. lldpd keeps running with
+  privilege separation (user `_lldpd`, chroot `/run/lldpd`).
 - An About tab with the version and the latest changes; an install or update shows what changed.
 - Updates and support from this repository.
 
