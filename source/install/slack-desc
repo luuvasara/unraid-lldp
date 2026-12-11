@@ -1,5 +1,5 @@
       |-----handy-ruler------------------------------------------------------|
-ulldpd: lldpd (an implementation of IEEE 802.1ab (LLDP)) for UNRAID
+ulldpd: ulldpd (LLDP for Unraid, an lldpd build for IEEE 802.1AB)
 ulldpd:
 ulldpd: LLDP allows you to know exactly on which port is a server (and
 ulldpd: reciprocally). It is an industry standard protocol designed to
