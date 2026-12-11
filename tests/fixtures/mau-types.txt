@@ -1,0 +1,144 @@
+10Base5 - Thick coax MAU
+Foirl - FOIRL MAU
+10Base2 - Thin coax MAU
+10BaseT - UTP MAU
+10BaseFP - Passive fiber MAU
+10BaseFB - Sync fiber MAU
+10BaseFL - Async fiber MAU
+10Broad36 - Broadband DTE MAU
+AUI - No internal MAU, view from AUI
+10BaseTHD - UTP MAU, half duplex mode
+10BaseTFD - UTP MAU, full duplex mode
+10BaseFLHD - Async fiber MAU, half duplex mode
+10BaseFLDF - Async fiber MAU, full duplex mode
+100BaseT4 - 4 pair category 3 UTP
+100BaseTXHD - 2 pair category 5 UTP, half duplex mode
+100BaseTXFD - 2 pair category 5 UTP, full duplex mode
+100BaseFXHD - X fiber over PMT, half duplex mode
+100BaseFXFD - X fiber over PMT, full duplex mode
+100BaseT2HD - 2 pair category 3 UTP, half duplex mode
+100BaseT2FD - 2 pair category 3 UTP, full duplex mode
+1000BaseXHD - PCS/PMA, unknown PMD, half duplex mode
+1000BaseXFD - PCS/PMA, unknown PMD, full duplex mode
+1000BaseLXHD - Fiber over long-wavelength laser, half duplex mode
+1000BaseLXFD - Fiber over long-wavelength laser, full duplex mode
+1000BaseSXHD - Fiber over short-wavelength laser, half duplex mode
+1000BaseSXFD - Fiber over short-wavelength laser, full duplex mode
+1000BaseCXHD - Copper over 150-Ohm balanced cable, half duplex mode
+1000BaseCXFD - Copper over 150-Ohm balanced cable, full duplex mode
+1000BaseTHD - Four-pair Category 5 UTP, half duplex mode
+1000BaseTFD - Four-pair Category 5 UTP, full duplex mode
+10GigBaseX - X PCS/PMA, unknown PMD.
+10GigBaseLX4 - X fiber over WWDM optics
+10GigBaseR - R PCS/PMA, unknown PMD.
+10GigBaseER - R fiber over 1550 nm optics
+10GigBaseLR - R fiber over 1310 nm optics
+10GigBaseSR - R fiber over 850 nm optics
+10GigBaseW - W PCS/PMA, unknown PMD.
+10GigBaseEW - W fiber over 1550 nm optics
+10GigBaseLW - W fiber over 1310 nm optics
+10GigBaseSW - W fiber over 850 nm optics
+10GigBaseCX4 - X copper over 8 pair 100-Ohm balanced cable
+2BaseTL - Voice grade UTP copper, up to 2700m, optional PAF
+10PassTS - Voice grade UTP copper, up to 750m, optional PAF
+100BaseBX10D - One single-mode fiber OLT, long wavelength, 10km
+100BaseBX10U - One single-mode fiber ONU, long wavelength, 10km
+100BaseLX10 - Two single-mode fibers, long wavelength, 10km
+1000BaseBX10D - One single-mode fiber OLT, long wavelength, 10km
+1000BaseBX10U - One single-mode fiber ONU, long wavelength, 10km
+1000BaseLX10 - Two sigle-mode fiber, long wavelength, 10km
+1000BasePX10D - One single-mode fiber EPON OLT, 10km
+1000BasePX10U - One single-mode fiber EPON ONU, 10km
+1000BasePX20D - One single-mode fiber EPON OLT, 20km
+1000BasePX20U - One single-mode fiber EPON ONU, 20km
+10GbaseT - Four-pair Category 6A or better, full duplex mode only
+10GbaseLRM - R multimode fiber over 1310 nm optics
+1000baseKX - X backplane, full duplex mode only
+10GbaseKX4 - 4 lane X backplane, full duplex mode only
+10GbaseKR - R backplane, full duplex mode only
+10G1GbasePRXD1 - One single-mode fiber asymmetric-rate EPON OLT, low power budget (PRX10)
+10G1GbasePRXD2 - One single-mode fiber asymmetric-rate EPON OLT, medium power budget (PRX20)
+10G1GbasePRXD3 - One single-mode fiber asymmetric-rate EPON OLT, high power budget (PRX30)
+10G1GbasePRXU1 - One single-mode fiber asymmetric-rate EPON ONU, low power budget (PRX10)
+10G1GbasePRXU2 - One single-mode fiber asymmetric-rate EPON ONU, medium power budget (PRX20)
+10G1GbasePRXU3 - One single-mode fiber asymmetric-rate EPON ONU, high power budget (PRX30)
+10GbasePRD1 - One single-mode fiber symmetric-rate EPON OLT, low power budget (PR10)
+10GbasePRD2 - One single-mode fiber symmetric-rate EPON OLT, medium power budget (PR20)
+10GbasePRD3 - One single-mode fiber symmetric-rate EPON OLT, high power budget (PR30)
+10GbasePRU1 - One single-mode fiber symmetric-rate EPON ONU, low and medium power budget
+10GbasePRU3 - One single-mode fiber symmetric-rate EPON ONU, high power budget (PR30)
+40GbaseKR4 - 40GBASE-R PCS/PMA over an electrical backplane
+40GbaseCR4 - 40GBASE-R PCS/PMA over 4 lane shielded copper balanced cable
+40GbaseSR4 - 40GBASE-R PCS/PMA over 4 lane multimode fiber
+40GbaseFR - 40GBASE-R PCS/PMA over single mode fiber
+40GbaseLR4 - 40GBASE-R PCS/PMA over 4 WDM lane single mode fiber
+100GbaseCR10 - 100GBASE-R PCS/PMA over 10 lane shielded copper balanced cable
+100GbaseSR10 - 100GBASE-R PCS/PMA over 10 lane multimode fiber
+100GbaseLR4 - 100GBASE-R PCS/PMA over 4 WDM lane single mode fiber, long reach
+100GbaseER4 - 100GBASE-R PCS/PMA over 4 WDM lane single mode fiber PMD, extended reach
+1000baseT1 - 1000BASE-T1 single balanced twisted-pair copper cabling PHY
+1000basePX30D - One single-mode fiber EPON OLT, 20km, 1:32 split ratio
+1000basePX30U - One single-mode fiber EPON ONU, 20km, 1:32 split ratio
+1000basePX40D - One single-mode fiber EPON OLT, 20km, 1:64 split ratio
+1000basePX40U - One single-mode fiber EPON ONU, 20km, 1:64 split ratio
+10G1GbasePRXD4 - One single-mode fiber asymmetric-rate EPON OLT, supporting  extended power budget (PRX40)
+10G1GbasePRXU4 - One single-mode fiber asymmetric-rate EPON ONU, supporting  extended power budget (PRX40)
+10GbasePRD4 - One single-mode fiber symmetric-rate EPON OLT, supporting  extended power budget (PR40)
+10GbasePRU4 - One single-mode fiber symmetric-rate EPON ONU, supporting  extended power budget (PR40)
+25GbaseCR - 25GBASE-R PCS/PMA over shielded balanced copper cable
+25GbaseCRS - 25GBASE-R PCS/PMA over shielded balanced copper cable  without RS-FEC
+25GbaseKR - 25GBASE-R PCS/PMA over an electrical backplane
+25GbaseKRS - 25GBASE-R PCS/PMA over an electrical backplane without RS-FEC
+25GbaseR - 25GBASE-R PCS/PMA over undefined PMD
+25GbaseSR - 25GBASE-R PCS/PMA over multimode fiber
+25GbaseT - Four-pair twisted-pair balanced copper cabling
+40GbaseER4 - 40GBASE-R PCS/PMA over 4 WDM lane single mode fiber
+40GbaseR - 40GBASE-R PCS as over undefined PMA/PMD
+40GbaseT - Four-pair twisted-pair balanced copper cabling
+100GbaseCR4 - 100GBASE-R PCS/PMA over 4 lane shielded copper balanced cable
+100GbaseKR4 - 100GBASE-R PCS/PMA over an electrical backplane
+100GbaseKP4 - 100GBASE-P PCS/PMA over an electrical backplane PMD
+100GbaseR - 100GBASE-R Multi-lane PCS over undefined PMA/PMD
+100GbaseSR4 - 100GBASE-R PCS/PMA over 4 lane multimode fiber
+2p5GigT - 2.5GBASE-T Four-pair twisted-pair balanced copper cabling PHY
+5GigT - 5GBASE-T Four-pair twisted-pair balanced copper cabling PHY
+100baseT1 - 100BASE-T1 Single balanced twisted-pair copper cabling PHY
+1000baseRHA - 1000BASE-RHA Plastic optical fiber PHY
+1000baseRHB - 1000BASE-RHB Plastic optical fiber PHY
+1000baseRHC - 1000BASE-RHC Plastic optical fiber PHY
+2p5GbaseKX - 2.5GBASE-X PMD over an electrical backplane
+2p5GbaseX - 2.5GBASE-X PCS/PMA over undefined PMD
+5GbaseKR - 5GBASE-KR PMD over an electrical backplane
+5GbaseR - 5GBASE-R PCS/PMA over undefined PMD
+10GpassXR - Coax cable distribution network PHY continuous downstream/burst mode upstream PHY
+25GbaseLR - 25GBASE-R PCS/PMA over single-mode fiber PMD, with long reach
+25GbaseER - 25GBASE-R PCS/PMA over single-mode fiber PMD, with extended reach
+50GbaseR - 50GBASE-R Multi-lane PCS over undefined PMA/PMD
+50GbaseCR - 50GBASE-R PCS/PMA over shielded copper balanced cable PMD
+50GbaseKR - 50GBASE-R PCS/PMA over an electrical backplane PMD
+50GbaseSR - 50GBASE-R PCS/PMA over multimode fiber PMD
+50GbaseFR - 50GBASE-R PCS/PMA over single mode fiber PMD with reach up to at least 2 km
+50GbaseLR - 50GBASE-R PCS/PMA over single mode fiber PMD with reach up to at least 10 km
+50GbaseER - 50GBASE-R PCS/PMA over single-mode fiber PMD with reach up to at least 40 km
+100GbaseCR2 - 100GBASE-R PCS/PMA over 2 lane shielded copper balanced cable PMD
+100GbaseKR2 - 100GBASE-R PCS/PMA over an electrical backplane PMD
+100GbaseSR2 - 100GBASE-R PCS/PMA over 2 lane multimode fiber PMD
+100GbaseDR - 100GBASE-R PCS/PMA over single mode fiber PMD
+200GbaseR - 200GBASE-R Multi-lane PCS over undefined PMA/PMD
+200GbaseDR4 - 200GBASE-R PCS/PMA over 4-lane single-mode fiber PMD
+200GbaseFR4 - 200GBASE-R PCS/PMA over 4 WDM lane single-mode fiber PMD with reach up to at least 2 km
+200GbaseLR4 - 200GBASE-R PCS/PMA over 4 WDM lane single-mode fiber PMD with reach up to at least 10 km
+200GbaseCR4 - 200GBASE-R PCS/PMA over 4 lane shielded copper balanced cable PMD
+200GbaseKR4 - 200GBASE-R PCS/PMA over an electrical backplane PMD
+200GbaseSR4 - 200GBASE-R PCS/PMA over 4 lane multimode fiber PMD
+200GbaseER4 - 200GBASE-R PCS/PMA over 4 WDM lane single-mode fiber PMD with reach up to at least 40 km
+400GbaseR - 400GBASE-R Multi-lane PCS over undefined PMA/PMD
+400GbaseSR16 - 400GBASE-R PCS/PMA over 16-lane multimode fiber PMD
+400GbaseDR4 - 400GBASE-R PCS/PMA over 4-lane single-mode fiber PMD
+400GbaseFR8 - 400GBASE-R PCS/PMA over 8 WDM lane single-mode fiber PMD with reach up to at least 2 km
+400GbaseLR8 - 400GBASE-R PCS/PMA over 8 WDM lane single-mode fiber PMD with reach up to at least 10 km
+400GbaseER8 - 400GBASE-R PCS/PMA over 8 WDM lane single-mode fiber PMD with reach up to at least 40 km
+10baseT1L - 10BASE-T1L Single balanced pair PHY
+10baseT1SHD - 10BASE-T1S Single balanced pair PHY, half duplex mode
+10baseT1SMD - 10BASE-T1S Single balanced pair PHY, multidrop mode
+10baseT1SFD - 10BASE-T1S Single balanced pair PHY, full duplex mode

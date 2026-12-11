@@ -114,4 +114,6 @@ ID and port ID, so ports with several neighbours work.
   older than the installed one, so versions must keep sorting upwards.
 - `<CHANGES>` in the `.plg` is the one place to write the changes: the build turns it into
   `CHANGELOG.md`, the About tab and the box in the install message.
-- Before committing, run `php -l`, `bash -n`, `shellcheck` and `xmllint` on what you changed.
+- Before committing, run `php -l`, `bash -n`, `shellcheck` and `xmllint` on what you changed, and
+  `bash tests/run-tests.sh` (bash, php and node; the watcher and real-lldpd tests in it run only in a
+  throw-away container, see the head of `tests/watch-test.sh` and `tests/live-test.sh`).

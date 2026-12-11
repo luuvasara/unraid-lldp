@@ -6,6 +6,8 @@
  * printed goes through ulldpd_h().
  */
 
+const ULLDPD_FRAME_OVERHEAD = 18;   /* Ethernet header (14) + frame check sequence (4), untagged */
+
 /* Same matching rules as lldpd's interface pattern ("eth*,!eth2", "!!" = always allow). */
 function ulldpd_iface_selected($name, $patterns) {
     $denied = false;
@@ -146,12 +148,14 @@ function ulldpd_speed_text($mbps) {
     return $mbps >= 1000 ? rtrim(rtrim(number_format($mbps / 1000, 1, '.', ''), '0'), '.') . ' Gb/s' : $mbps . ' Mb/s';
 }
 
-/* Speed in Mb/s from an 802.3 MAU type text like "100GbaseCR10 - ..." / "1000BaseT" / "10GbaseT"; 0 if unknown. */
+/* Speed in Mb/s from an 802.3 MAU type text as lldpd prints it: "100GbaseCR10 - ...", "1000BaseT", "10GbaseT",
+ * "10GigBaseSR", "2p5GigT", "5GigT", "2p5GbaseX" (p = decimal point; G or Gig = Gb/s); 0 if unknown.
+ * "10G1GbasePRXD1" (two speeds) and "10PassTS"/"10Broad36" stay unknown on purpose. */
 function ulldpd_mau_speed($mau) {
-    if (!preg_match('/\A\s*(\d+)(p\d+)?\s*(G?)base/i', (string)$mau, $m)) return 0;
-    $n = (int)$m[1];
-    if ($m[2] !== '') $n = (float)($m[1] . '.' . substr($m[2], 1));
-    return (int)round(strtoupper($m[3]) === 'G' ? $n * 1000 : $n);
+    if (!preg_match('/\A\s*(\d+)(?:p(\d+))?(G(?:ig)?)?(?:base|T(?![A-Za-z0-9]))/i', (string)$mau, $m)) return 0;
+    /* groups that did not take part are '' in the middle and missing at the end */
+    $n = (float)($m[1] . '.' . (($m[2] ?? '') !== '' ? $m[2] : '0'));
+    return (int)round(($m[3] ?? '') !== '' ? $n * 1000 : $n);
 }
 
 /* Mismatches between what the neighbour advertises and the local link (plain-text list). */
@@ -160,8 +164,14 @@ function ulldpd_neighbor_warnings(array $row, array $links) {
     $l = $links[$row['iface']] ?? null;
     if (!$l) return $w;
     $d = $row['detail'];
-    if (preg_match('/\A\d{1,6}\z/', $d['mfs']) && $l['mtu'] > 0 && (int)$d['mfs'] < $l['mtu']) {
-        $w[] = 'Remote max frame size (' . $d['mfs'] . ') is smaller than the local MTU (' . $l['mtu'] . '): large frames may be dropped.';
+    /* The max frame size counts the whole Ethernet frame (1518 for a 1500 byte MTU: 14 bytes of header and 4 of
+     * checksum more than the MTU). Some senders put their MTU there, so only a value below the MTU is certain. */
+    if (preg_match('/\A\d{1,6}\z/', $d['mfs']) && $l['mtu'] > 0) {
+        if ((int)$d['mfs'] < $l['mtu']) {
+            $w[] = 'Remote max frame size (' . $d['mfs'] . ') is smaller than the local MTU (' . $l['mtu'] . '): large frames may be dropped.';
+        } elseif ((int)$d['mfs'] < $l['mtu'] + ULLDPD_FRAME_OVERHEAD) {
+            $w[] = 'Remote max frame size (' . $d['mfs'] . ') is smaller than a full frame of the local MTU (' . $l['mtu'] . ' + ' . ULLDPD_FRAME_OVERHEAD . ' bytes of Ethernet header and checksum): full-size frames may be dropped.';
+        }
     }
     if ($d['autoneg'] !== null && $l['speed'] > 0) {
         $rs = ulldpd_mau_speed($d['autoneg']['current']);

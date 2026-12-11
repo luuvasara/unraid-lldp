@@ -156,6 +156,22 @@ iface_selected() {
     [ $found -eq 1 ]
 }
 
+# The interface pattern as lldpd needs it. lldpd uses only the interfaces that a
+# positive pattern allows (pattern_match() with "not found" = denied), so a list
+# of exclusions alone ("!eth2") would select nothing there, while this plugin
+# shows it as "everything else": such a list gets "*" in front.
+lldpd_iface_arg() {
+    local patterns="$1" p pats=()
+    IFS=, read -ra pats <<< "$patterns"
+    for p in "${pats[@]}"; do
+        if [ -n "$p" ] && [[ $p != '!'* ]]; then
+            printf '%s\n' "$patterns"
+            return 0
+        fi
+    done
+    printf '*,%s\n' "$patterns"
+}
+
 # The configuration lives on /boot and is user/web-writable: it is parsed as
 # DATA (whitelisted keys, validated values) and never executed with "source".
 # Invalid values are ignored (the default stays) with a warning.
@@ -164,7 +180,8 @@ load_config() {
     [ -r "$CONFIG" ] || return 0
     while IFS= read -r line || [ -n "$line" ]; do
         line="${line%$'\r'}"
-        [[ $line =~ ^[[:space:]]*([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*(.*[^[:space:]])?[[:space:]]*$ ]] || continue
+        # "-" is allowed here for the per-port keys (interface names such as shim-br0); the global keys are a fixed list
+        [[ $line =~ ^[[:space:]]*([A-Za-z0-9_-]+)[[:space:]]*=[[:space:]]*(.*[^[:space:]])?[[:space:]]*$ ]] || continue
         key="${BASH_REMATCH[1]}"
         val="${BASH_REMATCH[2]}"
         pfield=""
@@ -273,10 +290,11 @@ write_port_conf() {
         fi
         if [ -n "${PORT_DESCRIPTION[$n]:-}" ]; then
             descr="${PORT_DESCRIPTION[$n]}"
-        elif [ -n "$PORTDESCR" ] && [[ $PORTDESCR == *%i* ]]; then
+        elif [ -n "$PORTDESCR" ] && { [[ $PORTDESCR == *%i* ]] || [ -n "$id" ]; }; then
+            # a template is written per port; a plain text is repeated for a port with a local port ID
             descr="$PORTDESCR"
         fi
-        # the port ID subtype "local" resets the description, so the description comes second
+        # the port ID subtype "local" resets the description (also the global one), so the description comes second
         [ -n "$id" ] && echo "configure ports $n lldp portidsubtype local \"${id//%i/$n}\""
         [ -n "$descr" ] && echo "configure ports $n lldp portdescription \"${descr//%i/$n}\""
         txt="${PORT_STATUS[$n]:-rx-and-tx}"
@@ -324,6 +342,16 @@ watch_pid() {
     echo "$pid"
 }
 
+# process group of a PID (5th field of /proc/PID/stat; the command name before it may contain spaces)
+proc_pgrp() {
+    local stat
+    stat="$(cat "/proc/$1/stat" 2>/dev/null)" || return 1
+    stat="${stat##*) }"
+    # shellcheck disable=SC2086  # split into fields on purpose
+    set -- $stat
+    [[ ${3:-} =~ ^[0-9]+$ ]] && echo "$3"
+}
+
 watch_start() {
     watch_pid >/dev/null && return 0
     [ -x "$WATCH" ] && [ -x /usr/bin/php ] || return 0
@@ -347,6 +375,21 @@ watch_stop() {
             kill -0 "$pid" 2>/dev/null || break
             sleep 0.2
         done
+        # still there (a poll that waits on slow notifications): end the watcher and its
+        # poll, so that nothing of it is left to run next to a new watcher. The watcher
+        # leads its own process group (setsid in watch_start).
+        if kill -0 "$pid" 2>/dev/null && [ "$(watch_pid)" == "$pid" ]; then
+            echo "WARNING: the neighbor watcher did not stop in time; ending it." >&2
+            if [ "$(proc_pgrp "$pid")" == "$pid" ]; then
+                kill -KILL -- "-$pid" 2>/dev/null
+            else
+                kill -KILL "$pid" 2>/dev/null
+            fi
+            for _ in $(seq 1 25); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 0.2
+            done
+        fi
     fi
     rm -f "$WATCH_PID"
     [ -f "$POLL" ] && [ -x /usr/bin/php ] && timeout 30 /usr/bin/php -q "$POLL" --reset >/dev/null 2>&1
@@ -373,7 +416,7 @@ lldpd_start() {
     [ "$SONMP" == "enable" ] && args+=(-s)
     [ "$EDP" == "enable" ] && args+=(-e)
     [ "$RXONLY" == "enable" ] && args+=(-r)
-    args+=(-I "$IFACES")
+    args+=(-I "$(lldpd_iface_arg "$IFACES")")
     [ -n "$CHASSIS_IFACE" ] && args+=(-C "$CHASSIS_IFACE")
     [ -n "$SYSDESCR" ] && args+=(-S "$SYSDESCR")
     write_lldpd_conf || { echo "ERROR: could not write $GENERATED_CONF." >&2; return 1; }
