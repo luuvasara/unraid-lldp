@@ -2,6 +2,9 @@
 
 Copied by the build from the <CHANGES> block of plugin/ulldpd.plg; edit the .plg, not this file.
 
+## 2026.12.21a
+- fix: the Dashboard tile and the settings page now update while open, and Clear history and saving the custom configuration work. Every one of these requests was refused with HTTP 403: Unraid had already checked and removed the security token, and the plugin then checked it a second time and found none.
+
 ## 2026.12.11a
 - fix: an interface pattern that only excludes (for example "!eth2") is now also handed to lldpd so that it uses all other interfaces. Before, the Ports table showed them as selected, but lldpd used none.
 - fix: a plain port description (without %i) is kept on ports that get a local port ID.

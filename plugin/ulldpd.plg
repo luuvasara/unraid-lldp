@@ -3,15 +3,15 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "ulldpd">
 <!ENTITY author    "luuvasara (fork of desertwitch, davidcoulson)">
-<!ENTITY version   "2026.12.11a">
+<!ENTITY version   "2026.12.21a">
 <!ENTITY launch    "Settings/ULLDPDsettings">
 <!ENTITY gitURL    "https://raw.githubusercontent.com/luuvasara/unraid-lldp/main">
 <!ENTITY pluginURL "&gitURL;/plugin/&name;.plg">
 <!ENTITY pkgURL    "&gitURL;/packages">
 <!ENTITY plgPATH   "/boot/config/plugins/&name;">
-<!ENTITY plgNAME "ulldpd-2026.12.11a-x86_64-1">
-<!ENTITY plgMD5 "b69bd261c015654e0f196bead962ebb1">
-<!ENTITY plgSHA256 "53dd4a605225fb380f65747530127efa07ded2f61d119f6b8621124367bfb072">
+<!ENTITY plgNAME "ulldpd-2026.12.21a-x86_64-1">
+<!ENTITY plgMD5 "15f81698a03a283759fcbe90895e161f">
+<!ENTITY plgSHA256 "1ab5d6e90b612dba9fc7514cdbcac13762921e27b6ecf122eed76071ba8c5fa5">
 <!ENTITY lldpdNAME "lldpd-1.0.23-x86_64-1">
 <!ENTITY lldpdMD5 "c1a71f09147ee15be25aadd21120551c">
 <!ENTITY lldpdSHA256 "547aa30a222823bb0caf4d6be5e2cc3f6ef15528591261f84cb1e00cca4a065e">
@@ -24,6 +24,9 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" support="https://github.com/luuvasara/unraid-lldp/issues" min="6.12.0">
 
 <CHANGES>
+###2026.12.21a
+- fix: the Dashboard tile and the settings page now update while open, and Clear history and saving the custom configuration work. Every one of these requests was refused with HTTP 403: Unraid had already checked and removed the security token, and the plugin then checked it a second time and found none.
+
 ###2026.12.11a
 - fix: an interface pattern that only excludes (for example "!eth2") is now also handed to lldpd so that it uses all other interfaces. Before, the Ports table showed them as selected, but lldpd used none.
 - fix: a plain port description (without %i) is kept on ports that get a local port ID.

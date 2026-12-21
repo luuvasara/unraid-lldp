@@ -111,4 +111,22 @@ foreach (['- -x', '--help', '-  --e', ' -x', '- - - -i alert', '-'] as $in) {
 }
 check('control: other text is unchanged', ulldpd_notify_text('sw-core-1 port 12') === 'sw-core-1 port 12' && ulldpd_notify_text(' a - b ') === 'a - b');
 
+/* 6. CSRF: Unraid's local_prepend.php checks the token on every POST, ends the request on a bad one and removes it
+ *    from $_POST / $_SERVER; a second comparison here used to answer every page poll with 403 */
+$_SERVER['REQUEST_METHOD'] = 'POST'; $_POST = []; unset($_SERVER['HTTP_X_CSRF_TOKEN']);
+check('control: without the prepend, a POST without a token is refused', ulldpd_csrf_ok() === false);
+$_POST = ['csrf_token' => 'ABCDEF0123456789'];
+check('control: without the prepend and without var.ini, a POST with a token is refused', ulldpd_csrf_ok() === false);
+if (!function_exists('csrf_terminate')) {   /* stands for the prepend; inside a block so PHP declares it here, not at compile time */
+    function csrf_terminate($reason) { echo "FAIL csrf_terminate($reason) called by the test\n"; exit(1); }
+}
+$_POST = [];
+check('after the prepend accepted and removed the token, the POST is accepted', ulldpd_csrf_ok() === true);
+$_POST = ['csrf_token' => 'ABCDEF0123456789'];
+check('a token the prepend left in place is still compared (no var.ini here: refused)', ulldpd_csrf_ok() === false);
+$_POST = []; $_SERVER['HTTP_X_CSRF_TOKEN'] = 'ABCDEF0123456789';
+check('a header token the prepend left in place is still compared (refused)', ulldpd_csrf_ok() === false);
+unset($_SERVER['HTTP_X_CSRF_TOKEN']); $_SERVER['REQUEST_METHOD'] = 'GET';
+check('a GET is never accepted as CSRF-checked', ulldpd_csrf_ok() === false);
+
 exit($fail);
